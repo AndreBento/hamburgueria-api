@@ -1,0 +1,15 @@
+# Banco PostgreSQL para desenvolvimento:  docker compose up -d
+# DATABASE_URL=postgres://postgres:postgres@localhost:5432/hamburgueria
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hamburgueria
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+volumes:
+  dados:
